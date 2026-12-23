@@ -21,6 +21,7 @@ Two Arduino controllers, each with its own simulator. One keeps a two-wheeled ro
 - Change the controller and see the result at once
 - Type the size of your robot, and get the numbers for its controller
 - Use the same code on an Arduino
+- Use it in English or in Arabic
 
 ## Start it
 
@@ -107,6 +108,7 @@ Neither controller has run on real hardware. Gains, dead band and sensor directi
 | `code/firmware/tests/` | C++ tests for both controllers |
 | `code/balance.py` | robot model and tuner |
 | `code/cruise.py` | car model and tuner |
+| `code/arabic.py` | the Arabic words |
 | `code/calcsheet/` | shared inputs, checks, reports and window |
 | `code/tests/` | Python tests |
 | `assets/` | screenshots and worked examples |
@@ -118,6 +120,21 @@ Neither controller has run on real hardware. Gains, dead band and sensor directi
 - Longitudinal vehicle dynamics with a PI controller
 
 </details>
+
+<div dir="rtl">
+
+## بالعربية
+
+متحكمان بالأردوينو، لكل منهما محاكٍ. أحدهما يبقي روبوتًا بعجلتين واقفًا، والآخر يحفظ سرعة السيارة صعودًا ونزولًا.
+
+- ادفع الروبوت وانظر هل يبقى واقفًا
+- قُد السيارة فوق تل وانظر هل تحفظ سرعتها
+- غيّر المتحكم وشاهد النتيجة فورًا
+- اكتب مقاسات روبوتك واحصل على أرقام متحكمه
+- استخدم نفس الكود على أردوينو
+- استخدمه بالإنجليزية أو بالعربية
+
+</div>
 
 ## License
 

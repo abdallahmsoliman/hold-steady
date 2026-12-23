@@ -22,6 +22,14 @@ How to connect the robot and the cruise control model, and how to start the robo
 5. Measure the PWM at which the wheels start to turn and set `DEADBAND`.
 6. Put it on the ground and tune over serial: `p28`, `i120`, `d1.1`, `v0.018`, and `t-0.5` for the balance angle.
 
+## Compare the robot with the simulator
+
+1. Let the robot stand for a few seconds, and give it one small push.
+2. Copy the lines of the serial monitor. They are the time in ms, the lean, the motor command, and 1 while it balances.
+3. Paste them into **Robot against simulator** in the app, and write when the push came.
+
+When the two lines are far apart, measure the mass, the height and the motors again before you change the gains.
+
 ## Cruise bench wiring
 
 | Arduino Uno | Connects to |

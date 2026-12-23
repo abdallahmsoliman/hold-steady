@@ -112,7 +112,7 @@ void setup() {
   }
   gyroBias = sum / good;
   robot.begin(angle);
-  Serial.println(F("angle_deg,pwm,running"));
+  Serial.println(F("ms,angle_deg,pwm,running"));
   lastUs = micros();
 }
 
@@ -134,8 +134,10 @@ void loop() {
 
   readTuning();
   static uint8_t tick = 0;
-  if (++tick >= 20 && Serial.availableForWrite() > 30) {
+  if (++tick >= 8 && Serial.availableForWrite() > 30) {   // 25 lines per second. Paste them into "Robot against simulator".
     tick = 0;
+    Serial.print(millis());
+    Serial.print(',');
     Serial.print(robot.angle(), 2);
     Serial.print(',');
     Serial.print((int)command);

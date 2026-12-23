@@ -4,7 +4,7 @@
 
 **For makers who want to test a controller before the robot falls over.**
 
-![The home screen of Hold Steady with its three tools](assets/home.png)
+![The home screen of Hold Steady with its four tools](assets/home.png)
 
 **Status:** Simulated, not yet on hardware.
 
@@ -21,6 +21,8 @@ Two Arduino controllers, each with its own simulator. One keeps a two-wheeled ro
 - Change the controller and see the result at once
 - Type the size of your robot, and get the numbers for its controller
 - Use the same code on an Arduino
+- Paste the log of a real robot, and compare it with the simulator
+- See why the robot fell
 - Use it in English or in Arabic
 
 ## Start it
@@ -42,6 +44,7 @@ python app.py
 |---|---|
 | [Balance tuner](assets/worked-examples.md#balance-tuner) | Tune the controller on a simulated robot before touching the real one. A push arrives at half time. |
 | [Find the gains](assets/worked-examples.md#find-the-gains) | Type the size of your robot, and get gains that hold it. They are tested in the simulator at once. |
+| [Robot against simulator](assets/worked-examples.md#robot-against-simulator) | Paste the log of your real robot. See how fast it came back after a push, and how close the simulator was. |
 | [Cruise tuner](assets/worked-examples.md#cruise-tuner) | Change the target speed, drive over a hill and tune the controller. |
 
 ## Built on
@@ -65,7 +68,7 @@ pytest
 
 ## What is missing
 
-It has not run on a real robot yet. The cruise controller is only a model for the desk, and must never be connected to a real car.
+It has not run on a real robot yet. The log in the app is an example from the simulator. The cruise controller is only a model for the desk, and must never be connected to a real car.
 
 <details>
 <summary><b>More details</b></summary>
@@ -74,6 +77,7 @@ It has not run on a real robot yet. The cruise controller is only a model for th
 
 - The robot joins gyro and accelerometer into one lean angle, and a PID loop at 200 Hz holds it.
 - The automatic gains come from a linear quadratic regulator (LQR). Its model is measured from the simulator itself, so both agree.
+- The robot sends its lean and motor command 25 times a second. The app puts this log on top of the simulated run, and measures the difference.
 - The robot motors only start once it is held upright, and stop when it falls or the sensor fails.
 - The cruise controller uses a PI loop with anti-windup, and the brake wins over everything.
 - A lost speed signal hands the throttle back to the driver.
@@ -132,6 +136,8 @@ Neither controller has run on real hardware. Gains, dead band and sensor directi
 - غيّر المتحكم وشاهد النتيجة فورًا
 - اكتب مقاسات روبوتك واحصل على أرقام متحكمه
 - استخدم نفس الكود على أردوينو
+- ألصق سجل روبوت حقيقي وقارنه بالمحاكي
+- اعرف لماذا سقط الروبوت
 - استخدمه بالإنجليزية أو بالعربية
 
 </div>

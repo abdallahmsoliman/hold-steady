@@ -47,6 +47,53 @@ Tune the controller on a simulated robot before touching the real one. A push ar
 
 Reference: Lagrangian model of a wheeled inverted pendulum.
 
+## Find the gains
+
+![Find the gains](find-the-gains.png)
+
+Type the size of your robot, and get gains that hold it. They are tested in the simulator at once.
+
+### Inputs
+
+| Input | Value |
+|---|---|
+| Body mass | 0.75 kg |
+| Centre of mass above axle | 90 mm |
+| Wheel diameter | 65 mm |
+| Stall torque per motor | 0.45 N·m |
+| No-load speed | 344 rpm |
+| Quiet motors, 1 is normal | 1  |
+| Starting lean | 4 deg |
+| Push for 0.1 s | 4 N |
+
+### Calculation
+
+| Quantity | Formula | Result |
+|---|---|---|
+| Kp | from the LQR gains | 33.09 PWM/deg |
+| Ki | 4·Kp | 132.36 PWM/(deg·s) |
+| Kd | from the LQR gains | 2.6282 PWM/(deg/s) |
+| Kv | from the LQR gains | 0.072361 deg/PWM |
+| Without control it falls | time to grow 2.7 times | 0.11607 s |
+| Largest lean | max \|θ\| | 7.9258 deg |
+| Largest lean after the push | second half of the run | 7.9258 deg |
+| Distance from the start | x at the end | 0.20013 m |
+| Largest motor command | 255 is full power | 177.11 |
+
+### Checks
+
+- **PASS** Stays up: balanced for the whole run
+- **PASS** Settles: lean within 0.67° during the last second
+- **PASS** Motors keep a reserve: at full power 0.0 % of the time
+
+### Assumptions and notes
+
+- Copy these gains to the Balance tuner or to the Arduino code.
+- Linear quadratic regulator, solved with SciPy, for the same model as the simulator. The integral part is a rule of thumb.
+- Rigid body, no wheel slip, no gear backlash. Use the gains as a starting point and tune the real robot with the wheels lifted first.
+
+Reference: Linear quadratic regulator on a wheeled inverted pendulum.
+
 ## Cruise tuner
 
 ![Cruise tuner](cruise-tuner.png)

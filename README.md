@@ -4,7 +4,7 @@
 
 **For makers who want to test a controller before the robot falls over.**
 
-![The home screen of Hold Steady with its two tuners](assets/home.png)
+![The home screen of Hold Steady with its three tools](assets/home.png)
 
 **Status:** Simulated, not yet on hardware.
 
@@ -19,6 +19,7 @@ Two Arduino controllers, each with its own simulator. One keeps a two-wheeled ro
 - Push the robot and see if it stays up
 - Drive the car over a hill and see if it keeps its speed
 - Change the controller and see the result at once
+- Type the size of your robot, and get the numbers for its controller
 - Use the same code on an Arduino
 
 ## Start it
@@ -39,7 +40,17 @@ python app.py
 | Tool | Use it to |
 |---|---|
 | [Balance tuner](assets/worked-examples.md#balance-tuner) | Tune the controller on a simulated robot before touching the real one. A push arrives at half time. |
+| [Find the gains](assets/worked-examples.md#find-the-gains) | Type the size of your robot, and get gains that hold it. They are tested in the simulator at once. |
 | [Cruise tuner](assets/worked-examples.md#cruise-tuner) | Change the target speed, drive over a hill and tune the controller. |
+
+## Built on
+
+This project stands on open source work. Thank you to the people who made it.
+
+- [SciPy](https://github.com/scipy/scipy) (BSD licence): solves the equation behind the automatic gains (LQR).
+- [Matplotlib](https://github.com/matplotlib/matplotlib): the pictures.
+
+The idea, the design and the rest of the code are mine.
 
 ## How I checked it
 
@@ -61,6 +72,7 @@ It has not run on a real robot yet. The cruise controller is only a model for th
 ### How it works
 
 - The robot joins gyro and accelerometer into one lean angle, and a PID loop at 200 Hz holds it.
+- The automatic gains come from a linear quadratic regulator (LQR). Its model is measured from the simulator itself, so both agree.
 - The robot motors only start once it is held upright, and stop when it falls or the sensor fails.
 - The cruise controller uses a PI loop with anti-windup, and the brake wins over everything.
 - A lost speed signal hands the throttle back to the driver.
@@ -102,6 +114,7 @@ Neither controller has run on real hardware. Gains, dead band and sensor directi
 ### References
 
 - Lagrangian model of a wheeled inverted pendulum
+- Linear quadratic regulator
 - Longitudinal vehicle dynamics with a PI controller
 
 </details>

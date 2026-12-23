@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 
 import numpy as np
+from scipy.linalg import solve_continuous_are
 
 from calcsheet import Calculator, Field, Result
 
@@ -93,6 +94,39 @@ def run(kp, ki, kd, kv, body, height, wheel, stall, rpm, lean, push, noise, seco
     return r
 
 
+def find_gains(body, height, wheel, stall, rpm, calm):
+    """LQR: the best balance between a small lean and a quiet motor, for the straight-line model of the robot.
+
+    The model is measured from the simulator itself, so both always agree. The four LQR gains are then
+    rewritten as the Kp, Ki, Kd and Kv of the controller on the Arduino.
+    """
+    plant = {"M": 0.35, "m": body, "l": height * 1e-3, "J": body * (height * 1e-3)**2 * 0.66, "r": wheel * 5e-4, "stall": stall, "noload": rpm * math.pi / 30}
+    small = 1e-5
+    slope = lambda **k: [d / small for d in accelerations(*(k.get(x, 0.0) for x in ("v", "th", "w", "pwm")), 0.0, plant)]
+    dv, dth, dw, du = (slope(**{x: small}) for x in ("v", "th", "w", "pwm"))
+    a = np.array([[dv[0], dth[0], dw[0]], [0, 0, 1], [dv[1], dth[1], dw[1]]])             # state: speed, lean, turning speed
+    b = np.array([[du[0]], [0], [du[1]]])
+    q, rr = np.diag([1 / 0.4**2, 1 / math.radians(3)**2, 1 / math.radians(60)**2]), np.array([[calm / 80**2]])
+    p = solve_continuous_are(a, b, q, rr)
+    kv, kth, kw = (-(np.linalg.solve(rr, b.T @ p))[0]).tolist()
+    kp, kd = kth * math.pi / 180, kw * math.pi / 180
+    top = plant["r"] * plant["noload"] / 255                                                # speed for one PWM, when it rolls freely
+    return {"kp": kp, "ki": 4 * kp, "kd": kd, "kv": max(0.0, kv * top / kp), "poles": np.linalg.eigvals(a + b @ np.array([[kv, kth, kw]])), "free": np.linalg.eigvals(a)}
+
+
+def suggest(body, height, wheel, stall, rpm, calm, lean, push):
+    gains = find_gains(body, height, wheel, stall, rpm, calm)
+    numbers = {k: gains[k] for k in ("kp", "ki", "kd", "kv")}
+    r = run(**numbers, body=body, height=height, wheel=wheel, stall=stall, rpm=rpm, lean=lean, push=push, noise=1.0, seconds=8.0)
+    found = Result(checks=r.checks, plot=r.plot, data={**r.data, "gains": numbers, "poles": gains["poles"]})
+    for key, unit in (("kp", "PWM/deg"), ("ki", "PWM/(deg·s)"), ("kd", "PWM/(deg/s)"), ("kv", "deg/PWM")):
+        found.step(f"{key[0].upper()}{key[1:]}", "from the LQR gains" if key != "ki" else "4·Kp", numbers[key], unit)
+    found.step("Without control it falls", "time to grow 2.7 times", 1 / max(gains["free"].real), "s")
+    found.steps += r.steps
+    found.notes += ["Copy these gains to the Balance tuner or to the Arduino code.", "Linear quadratic regulator, solved with SciPy, for the same model as the simulator. The integral part is a rule of thumb.", *r.notes]
+    return found
+
+
 F = Field
 CALCULATORS = [
     Calculator("Balance tuner", "Self-balancing robot", "Tune the controller on a simulated robot before touching the real one. A push arrives at half time.",
@@ -103,4 +137,9 @@ CALCULATORS = [
                 F("lean", "Starting lean", "deg", 4, minimum=-30, maximum=30), F("push", "Push for 0.1 s", "N", 4),
                 F("noise", "Accelerometer noise", "deg", 1, minimum=0), F("seconds", "Duration", "s", 8, minimum=2, maximum=30)),
                run, "Lagrangian model of a wheeled inverted pendulum."),
+    Calculator("Find the gains", "Self-balancing robot", "Type the size of your robot, and get gains that hold it. They are tested in the simulator at once.",
+               (F("body", "Body mass", "kg", 0.75, above=0), F("height", "Centre of mass above axle", "mm", 90, above=0), F("wheel", "Wheel diameter", "mm", 65, above=0),
+                F("stall", "Stall torque per motor", "N·m", 0.45, above=0), F("rpm", "No-load speed", "rpm", 344, above=0),
+                F("calm", "Quiet motors, 1 is normal", "", 1, minimum=0.1, maximum=20), F("lean", "Starting lean", "deg", 4, minimum=-30, maximum=30), F("push", "Push for 0.1 s", "N", 4)),
+               suggest, "Linear quadratic regulator on a wheeled inverted pendulum."),
 ]

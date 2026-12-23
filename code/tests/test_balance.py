@@ -35,3 +35,15 @@ def test_model_forces():
     assert dv > 0 > dw
     # Released from a small lean it falls the way it leans.
     assert sim.accelerations(0, math.radians(2), 0, 0, 0, PLANT)[1] > 0
+
+
+@pytest.mark.parametrize("body, height, wheel, stall, rpm", [(0.75, 90, 65, 0.45, 344), (0.5, 70, 65, 0.4, 300), (1.2, 120, 80, 0.8, 330), (0.9, 150, 100, 0.8, 250)])
+def test_found_gains_hold_different_robots(body, height, wheel, stall, rpm):
+    calc = {c.name: c for c in sim.CALCULATORS}["Find the gains"]
+    r = calc.run(body=body, height=height, wheel=wheel, stall=stall, rpm=rpm)
+    assert r.data["fell"] is None and max(r.data["poles"].real) < 0 and all(v > 0 for v in r.data["gains"].values()), r.data["gains"]
+
+
+def test_quiet_motors_have_smaller_gains():
+    g = lambda calm: sim.find_gains(0.75, 90, 65, 0.45, 344, calm)["kp"]
+    assert g(0.3) > g(1) > g(5) > 0

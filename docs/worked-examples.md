@@ -4,7 +4,7 @@ Each calculator run with its starting values. The app's **Export report** button
 
 ## Balance tuner
 
-![Balance tuner](balance-tuner.png)
+![Balance tuner](../assets/balance-tuner.png)
 
 Tune the controller on a simulated robot before touching the real one. A push arrives at half time.
 
@@ -49,7 +49,7 @@ Reference: Lagrangian model of a wheeled inverted pendulum.
 
 ## Find the gains
 
-![Find the gains](find-the-gains.png)
+![Find the gains](../assets/find-the-gains.png)
 
 Type the size of your robot, and get gains that hold it. They are tested in the simulator at once.
 
@@ -96,7 +96,7 @@ Reference: Linear quadratic regulator on a wheeled inverted pendulum.
 
 ## Robot against simulator
 
-![Robot against simulator](robot-against-simulator.png)
+![Robot against simulator](../assets/robot-against-simulator.png)
 
 Paste the log of your real robot. See how fast it came back after a push, and how close the simulator was.
 
@@ -146,7 +146,7 @@ Reference: Lagrangian model of a wheeled inverted pendulum.
 
 ## Cruise tuner
 
-![Cruise tuner](cruise-tuner.png)
+![Cruise tuner](../assets/cruise-tuner.png)
 
 Change the target speed, drive over a hill and tune the controller.
 

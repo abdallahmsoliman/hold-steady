@@ -42,10 +42,20 @@ python app.py
 
 | Tool | Use it to |
 |---|---|
-| [Balance tuner](assets/worked-examples.md#balance-tuner) | Tune the controller on a simulated robot before touching the real one. A push arrives at half time. |
-| [Find the gains](assets/worked-examples.md#find-the-gains) | Type the size of your robot, and get gains that hold it. They are tested in the simulator at once. |
-| [Robot against simulator](assets/worked-examples.md#robot-against-simulator) | Paste the log of your real robot. See how fast it came back after a push, and how close the simulator was. |
-| [Cruise tuner](assets/worked-examples.md#cruise-tuner) | Change the target speed, drive over a hill and tune the controller. |
+| [Balance tuner](docs/worked-examples.md#balance-tuner) | Tune the controller on a simulated robot before touching the real one. A push arrives at half time. |
+| [Find the gains](docs/worked-examples.md#find-the-gains) | Type the size of your robot, and get gains that hold it. They are tested in the simulator at once. |
+| [Robot against simulator](docs/worked-examples.md#robot-against-simulator) | Paste the log of your real robot. See how fast it came back after a push, and how close the simulator was. |
+| [Cruise tuner](docs/worked-examples.md#cruise-tuner) | Change the target speed, drive over a hill and tune the controller. |
+
+## In this repository
+
+| Folder | What is inside |
+|---|---|
+| [code](code/) | The app |
+| [code/firmware](code/firmware/) | The Arduino code for the robot and the cruise control |
+| [tests](tests/) | The automatic tests |
+| [docs](docs/) | Worked examples and the Arduino setup |
+| [assets](assets/) | The pictures |
 
 ## Built on
 
@@ -60,10 +70,11 @@ The idea, the design and the rest of the code are mine.
 
 All C++ and Python tests pass, and the code builds for Arduino Uno. In the simulator the robot recovers from a push, and the car stays within 3 km/h of its speed on a 5 % hill.
 
-To run the tests yourself:
+To run the tests yourself, go back to the main folder:
 
 ```
-pytest
+cd ..
+pytest tests
 ```
 
 ## What is missing
@@ -85,7 +96,7 @@ It has not run on a real robot yet. The log in the app is an example from the si
 
 ### Use it on an Arduino
 
-The wiring and the first start are in [Arduino setup](assets/arduino-setup.md).
+The wiring and the first start are in [Arduino setup](docs/arduino-setup.md).
 
 ### Tests in detail
 
@@ -94,7 +105,7 @@ In simulation the robot recovers from a push and tolerates changes in mass, heig
 The controllers have their own C++ tests:
 
 ```
-cd firmware/tests
+cd code/firmware/tests
 g++ -std=c++11 -Wall -Wextra -Werror test_balance.cpp -o test_balance && ./test_balance
 g++ -std=c++11 -Wall -Wextra -Werror test_cruise.cpp -o test_cruise && ./test_cruise
 ```
@@ -114,8 +125,9 @@ Neither controller has run on real hardware. Gains, dead band and sensor directi
 | `code/cruise.py` | car model and tuner |
 | `code/arabic.py` | the Arabic words |
 | `code/calcsheet/` | shared inputs, checks, reports and window |
-| `code/tests/` | Python tests |
-| `assets/` | screenshots and worked examples |
+| `tests/` | Python tests |
+| `docs/` | worked examples |
+| `assets/` | screenshots |
 
 ### References
 

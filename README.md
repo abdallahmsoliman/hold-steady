@@ -1,6 +1,6 @@
 # Hold Steady
 
-[![Tests](https://github.com/EdroSoli/hold-steady/actions/workflows/tests.yml/badge.svg)](https://github.com/EdroSoli/hold-steady/actions/workflows/tests.yml)
+[![Tests](https://github.com/abdallahmsoliman/hold-steady/actions/workflows/tests.yml/badge.svg)](https://github.com/abdallahmsoliman/hold-steady/actions/workflows/tests.yml)
 
 **For makers who want to test a controller before the robot falls over.**
 
@@ -30,7 +30,7 @@ Two Arduino controllers, each with its own simulator. One keeps a two-wheeled ro
 You need Python 3.12 or newer. On Windows:
 
 ```
-git clone https://github.com/EdroSoli/hold-steady.git
+git clone https://github.com/abdallahmsoliman/hold-steady.git
 cd hold-steady/code
 python -m venv .venv
 .venv\Scripts\activate
@@ -146,4 +146,4 @@ Neither controller has run on real hardware. Gains, dead band and sensor directi
 
 MIT, see [LICENSE](LICENSE).
 
-Made by [Abdallah Soliman](https://edrosoli.github.io/) · [LinkedIn](https://www.linkedin.com/in/abdallah392)
+Made by [Abdallah Soliman](https://abdallahmsoliman.github.io/) · [LinkedIn](https://www.linkedin.com/in/abdallah392)
